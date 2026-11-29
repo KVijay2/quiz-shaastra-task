@@ -6,20 +6,41 @@
         <script src="script.js" defer></script>
         <link rel="stylesheet" href="styles.css">
     </head>
-    <body>
-        <div id="upper">
-            <h1>Quiz for the Inquizitive!</h1>
-        </div>
-        <div id="lower">
-            <div id="question">
 
-            </div>
+    <!instead of three screens, we just use three separate html and show them based on button clicks>
+
+    <body>
+        <!------------------------ start screen------------------------------------------>
+        <div id="start">
+            <h1>Quiz for the Inquizitive</h1>
+            <button id="start_btn">Start Quiz!</button>
+        </div>
+
+        <!-------------------------quiz screen------------------------------------------->
+        <div id="quiz" class="hidden">
+
+            <div id="timer">2:00</div>
+
+            <div id="question"></div>
+
             <div id="options">
-                <button id="A">A</button>
-                <button id="B">B</button>
-                <button id="C">C</button>
-                <button id="D">D</button>
+                <button class="opt-button" data-index="0"></button>
+                <button class="opt-button" data-index="1"></button>
+                <button class="opt-button" data-index="2"></button>
+                <button class="opt-button" data-index="3"></button>
             </div>
+
+            <div id="nav_bar">
+                <button id="prev">Previous</button>
+                <button id="submit">Submit</button>
+                <button id="next">Next</button>
+            </div>
+        </div>
+
+        <div id="results" class="hidden">
+            <h1>Results</h1>
+            <h2 id="score"></h2>
+            <button id="restart">Retry</button>
         </div>
     </body>
 </html> 

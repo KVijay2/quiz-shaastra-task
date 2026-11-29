@@ -39,3 +39,7 @@ button{
     margin:auto;
     gap: 50px;
 }
+
+.hidden{
+    display: none;
+}

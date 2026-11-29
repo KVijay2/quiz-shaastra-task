@@ -1,0 +1,41 @@
+body{
+    font-display: auto;
+    background-image: radial-gradient(circle, rgb(103, 103, 234), rgb(17, 4, 86));
+}
+
+h1{
+    text-align: center;
+    padding-top: 10%;
+    padding-bottom: 2%;
+    margin: auto;
+    font-family:sans-serif;
+    color: white;
+}
+
+#upper{
+    display: flex;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+}
+
+#lower{
+    display: flex;
+    justify-content: center;
+    margin: auto;
+    align-items: center;
+}
+
+button{
+    margin: auto;
+    width: 100px;
+    height: 80px;
+    border-radius: 10px;
+}
+
+#options{
+    display: flex;
+    justify-content: center;
+    margin:auto;
+    gap: 50px;
+}

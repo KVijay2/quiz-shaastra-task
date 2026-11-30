@@ -35,10 +35,11 @@ let submit_btn = document.getElementById('submit');
 let score_el = document.getElementById('score');
 
 //displaying the question and options
-function display_question() {
-    const current_q = questions[curr_index];
+function display_question(qn_index) {
+    curr_index = qn_index
+    const current_q = questions[qn_index];
 
-    question_el.textContent = `${curr_index + 1}. ${current_q.question}`;
+    question_el.textContent = `${qn_index + 1}. ${current_q.question}`;
 
     option_btns.forEach((btn, i) => {
         btn.textContent = current_q.options[i];
@@ -65,9 +66,11 @@ start_btn.addEventListener('click',async function () {
     questions = await qn;
     start.classList.add("hidden");
     quiz.classList.remove("hidden");
-    display_question();
+    display_question(curr_index);
     start_timer();
 })
+
+
 
 //timer
 let timer = document.getElementById("timer");
@@ -105,12 +108,42 @@ function start_timer(){
 
 submit_btn.addEventListener('click', submit_quiz);
 
+
+
 function display_results(){
     let results_page = document.getElementById('results');
     let quiz_page = document.getElementById("quiz");
 
     //hiding the quiz page and then showing the results page
     results_page.classList.remove("hidden");
-    quiz_page.classList.add("hidden");
-    
+    quiz_page.classList.add("hidden");   
 }
+
+
+
+//Navigation of Questions
+let prev_btn = document.getElementById('prev')
+let next_btn = document.getElementById('next')
+
+//you can add more functionalities to do such as recording every answer and updating the index in the global variable
+//when the user presses the next or prev button
+prev_btn.addEventListener('click', function () {
+    if (curr_index-1 >= 0){
+        display_question(curr_index-1);
+    }
+    else {
+        alert('you have reached the start!')
+    }
+});
+
+next_btn.addEventListener('click', function () {
+    if (curr_index+1 < questions.length){
+        display_question(curr_index+1);
+    }
+    else {
+        alert('you have reached the end!')
+    }
+})
+
+//you can add a function to display results
+//when timer runs out OR the submit button is clicked you are redirected to the display results function

@@ -29,12 +29,27 @@ const qn = fetch('./data.json')
 let start_btn = document.getElementById('start_btn');
 let start = document.getElementById('start');
 let quiz = document.getElementById('quiz');
+let question_el = document.getElementById('question');
+let option_btns = document.querySelectorAll('.opt-button');
+
+//displaying the question and options
+function display_question() {
+    const current_q = questions[curr_index];
+
+    question_el.textContent = `${curr_index + 1}. ${current_q.question}`;
+
+    option_btns.forEach((btn, i) => {
+        btn.textContent = current_q.options[i];
+    });
+}
 
     //event is started by hiding the start page buttons and texts
     //after hiding the start page we remove hidden class (display: none) from the quiz page
-start_btn.addEventListener('click', function () {
+start_btn.addEventListener('click',async function () {
+    questions = await qn;
     start.classList.add("hidden");
     quiz.classList.remove("hidden");
+    display_question();
     start_timer();
 })
 

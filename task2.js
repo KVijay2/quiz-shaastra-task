@@ -31,6 +31,8 @@ let start = document.getElementById('start');
 let quiz = document.getElementById('quiz');
 let question_el = document.getElementById('question');
 let option_btns = document.querySelectorAll('.opt-button');
+let submit_btn = document.getElementById('submit');
+let score_el = document.getElementById('score');
 
 //displaying the question and options
 function display_question() {
@@ -41,6 +43,20 @@ function display_question() {
     option_btns.forEach((btn, i) => {
         btn.textContent = current_q.options[i];
     });
+}
+
+function submit_quiz() {
+    clearInterval(timer_id);
+
+    let score = 0;
+    questions.forEach((q, i) => {
+        if (user_ans[i] === q.answer) {
+            score++;
+        }
+    });
+
+    score_el.textContent = `Score: ${score} / ${questions.length}`;
+    display_results();
 }
 
     //event is started by hiding the start page buttons and texts
@@ -82,10 +98,12 @@ function start_timer(){
 
     //When the timer runs out
     if (time_left <= 0) {
-        clearInterval(countDown);
+        submit_quiz();
     };
 }, 1000)
 }
+
+submit_btn.addEventListener('click', submit_quiz);
 
 function display_results(){
     let results_page = document.getElementById('results');

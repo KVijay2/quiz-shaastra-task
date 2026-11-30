@@ -3,7 +3,7 @@
 <html>
     <head>
         <title>Quiz</title>
-        <script src="script.js" defer></script>
+        <script src="./task2.js" defer></script>
         <link rel="stylesheet" href="styles.css">
     </head>
 
@@ -21,8 +21,10 @@
 
             <div id="timer">2:00</div>
 
+            <!div tag to display the question by accessing it in js>
             <div id="question"></div>
 
+            <!div tag to display all options by accessing in js>
             <div id="options">
                 <button class="opt-button" data-index="0"></button>
                 <button class="opt-button" data-index="1"></button>
@@ -30,13 +32,16 @@
                 <button class="opt-button" data-index="3"></button>
             </div>
 
+            
+            <!navigation bar with previous, next and submit options>
             <div id="nav_bar">
                 <button id="prev">Previous</button>
                 <button id="submit">Submit</button>
                 <button id="next">Next</button>
             </div>
         </div>
-
+        
+        <!------------------------results screen----------------------------------------------->
         <div id="results" class="hidden">
             <h1>Results</h1>
             <h2 id="score"></h2>

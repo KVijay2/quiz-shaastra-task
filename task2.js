@@ -13,3 +13,71 @@
 //evaluate and update score
 
 //print final results
+
+
+//global variables that we need
+let questions = [];
+let curr_index = 0;
+let user_ans = [];
+let timer_id = null;
+
+//loading the json file (questions, answers and the options)
+const qn = fetch('./data.json')
+    .then((r) => r.json())
+
+//clicking start button to start event
+let start_btn = document.getElementById('start_btn');
+let start = document.getElementById('start');
+let quiz = document.getElementById('quiz');
+
+    //event is started by hiding the start page buttons and texts
+    //after hiding the start page we remove hidden class (display: none) from the quiz page
+start_btn.addEventListener('click', function () {
+    start.classList.add("hidden");
+    quiz.classList.remove("hidden");
+    start_timer();
+})
+
+//timer
+let timer = document.getElementById("timer");
+let time_left = 120;
+
+function start_timer(){
+    const countDown = setInterval(() => {
+    time_left--;
+
+    //calculating minutes and seconds
+    let mins = (time_left - time_left%60)/60;
+    let secs = time_left % 60;
+    
+
+    //padding the minutes and seconds by 0 if they are less than 10 in any case
+    if (mins < 10 && secs < 10) {
+        timer.innerHTML = `0${mins}:0${secs}`;
+    }
+    else if (mins < 10 && secs > 10) {
+        timer.innerHTML = `0${mins}:${secs}`;
+    }
+    else if (mins > 10 && secs > 10) {
+        timer.innerHTML = `${mins}:${secs}`;
+    }
+    else {
+        timer.innerHTML = `${mins}:0${secs}`;
+    }
+
+    //When the timer runs out
+    if (time_left <= 0) {
+        clearInterval(countDown);
+    };
+}, 1000)
+}
+
+function display_results(){
+    let results_page = document.getElementById('results');
+    let quiz_page = document.getElementById("quiz");
+
+    //hiding the quiz page and then showing the results page
+    results_page.classList.remove("hidden");
+    quiz_page.classList.add("hidden");
+    
+}

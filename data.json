@@ -1,0 +1,12 @@
+[
+  {
+    "question": "What does DOM stand for?",
+    "options": [
+      "Data Object Model",
+      "Document Object Model",
+      "Digital Ordinance Model",
+      "Desktop Oriented Mode"
+    ],
+    "answer": 1
+  }
+]

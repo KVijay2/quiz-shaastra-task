@@ -79,5 +79,35 @@ button{
 }
 
 .hidden{
-    display: none;
+    display: none !important;
+}
+
+#results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 100vh;
+}
+
+#results h1 {
+    padding-top: 0;
+    margin: 0;
+}
+
+#score {
+    color: white;
+    font-family: sans-serif;
+    font-size: 36px;
+    margin: 0;
+    text-align: center;
+}
+
+#restart {
+    margin: 0;
+    width: 160px;
+    height: 60px;
+    font-size: 20px;
+    cursor: pointer;
 }

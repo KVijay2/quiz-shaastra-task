@@ -8,5 +8,27 @@
       "Desktop Oriented Mode"
     ],
     "answer": 1
+  },
+
+  {
+    "question":"What is 1+1?",
+    "options":[
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer":1
+  },
+
+  {
+    "question":"What is the chemical formula of water?",
+    "options":[
+      "H20",
+      "O2H",
+      "HO2",
+      "2H0"
+    ],
+    "answer":0
   }
 ]
